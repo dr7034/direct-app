@@ -1,0 +1,460 @@
+Direct Product Specification
+Scotland first property marketplace and AI estate agency
+Version 1.0 · 15 October 2026 · Working product name Direct
+This specification defines a full service property business in which the seller controls the decisions, AI performs the agency work, and buyers have direct access to accurate property information. It covers the customer experience, suppliers, Scottish sale process, commercial model, data, software, operations and release requirements.
+The intended readers are the founder, product and design team, engineers, operations lead and Scottish legal advisers. It is the implementation baseline for a controlled Scottish launch. The existing interactive mockups illustrate the direction; they contain fictional data and do not establish working integrations or approved legal processes.
+Agreed direction means a requirement established in the product discussion. Proposed default means an implementation or commercial choice made here so that development can proceed. Launch decision means an owner must resolve an external dependency or approve a policy before the affected service is enabled. “Must” denotes a release requirement. “Later” denotes scope outside the first live release.
+Working terms. An instruction appoints the agency; a mandate delegates specified actions. The property record contains versioned facts and evidence. A note of interest is distinct from an offer. A formal offer follows the Scottish solicitor process. A closing date is the approved deadline for the applicable offer process. A preferred offer is a commercial selection; it does not itself establish a binding contract. Concluded missives and settlement are separate solicitor confirmed milestones. Readiness describes dated evidence about a buyer’s position without guaranteeing finance or completion.
+Contents
+Select a section to navigate to its requirements.
+1 Product definition
+2 Launch scope and delivery boundary
+3 Users and authority
+4 End to end customer journeys
+5 Instruction and preparation
+6 Supplier marketplace and fulfilment
+7 Property evidence and Home Reports
+8 Listing and marketing
+9 Buyer marketplace and profiles
+10 Viewings and availability
+11 Questions and market recommendations
+12 Negotiation and Scottish offers
+13 Closing dates and sale progression
+14 AI execution and human responsibility
+15 States events and audit
+16 Logical data model
+17 System architecture and integrations
+18 Pricing charges and commercial rules
+19 Operations and compliance ownership
+20 Security reliability and accessibility
+21 Release acceptance scenarios
+22 Product metrics and delivery plan
+23 Decisions risks and next implementation work
+24 Sources and reference artifacts
+1 Product definition
+Direct combines a buyer marketplace, a seller workspace and an AI estate agency. A seller instructs the business, sets their objectives and delegates work within clear limits. Direct organises preparation, publishes the property, answers enquiries, books viewings, supports negotiation and coordinates the sale through settlement. Qualified suppliers and solicitors perform the work that requires their professional judgement or physical presence.
+The product must remove the recurring need to telephone an intermediary to obtain a document, establish a fact, arrange a viewing or learn what happens next. Its value is measured by access, accuracy, progress and cost, rather than the number of AI conversations.
+Customer promise
+Sellers can see what is happening, choose who does the work, control spending and change their instructions.
+Buyers can find suitable homes, inspect the evidence, ask questions, book available viewings and participate in the sale process without purchasing access to essential information.
+Both parties receive current status, clear next steps and a visible route to resolve errors.
+The agency remains accountable for the service. An AI response does not transfer responsibility to the customer or a model provider.
+Product principles
+PRN01 Seller authority. AI acts within a recorded mandate. Price changes, new spending commitments, sale strategy changes and choice of preferred offer require the relevant authority.
+PRN02 Open property information. Essential facts, material adverse information, the applicable Home Report and required process notices must not be withheld to generate leads or sell an upgrade. Apply necessary privacy controls without requiring marketing consent.
+PRN03 Evidence before assertion. Separate documented facts, seller declarations, professional opinions and AI interpretations. Show source and date where they affect a decision. Unknown is an acceptable answer.
+PRN04 No captive supplier bundle. Sellers may compare providers, use their own qualified provider and decline optional services. Show the complete cost and any referral payment.
+PRN05 Work completed. The AI must book, follow up, publish, reconcile and escalate. A suggestion that leaves the administrative work to the user does not satisfy the service requirement.
+PRN06 Fair access. Payment must not buy preferential handling of offers, suppress competing offers or unlock a hidden set of material facts. Commercial incentives must not determine factual answers or supplier rankings presented as independent.
+PRN07 Recoverable decisions. Users can inspect actions, correct information, revoke future authority, export their records and reach an accountable person.
+Position in the market
+AI search is already part of property discovery. Rightmove describes search, evaluation and comparison assistants; Jitty offers detailed search and says its service is buyer funded. These developments make conversational discovery a baseline capability, rather than the entire proposition. Direct must demonstrate that it can execute the sale service using a shared, reliable property record. See Rightmove comparison assistant and Jitty for agents.
+2 Launch scope and delivery boundary
+First live release
+The proposed initial market is ordinary residential resales within one selected Scottish city and its practical supplier catchment. Support houses and flats, individual sellers and co-owners, cash and mortgage buyers, buyers with a property to sell, seller hosted viewings and optional paid hosting. The city is a launch decision based on seller acquisition, supplier coverage and operational capacity.
+The first live release includes the complete journey from instruction through settlement coordination. Build it in stages, but do not market a full service proposition until each live instruction has a supported path through every stage. Staff may perform documented exception work while automation improves.
+SCP01 Route trusts, estates, powers of attorney, corporate sellers, disputed authority, unusual titles and complex property types to review before accepting an instruction. Record whether the business can serve the case and any additional price or time. Do not silently force these cases through the standard journey.
+SCP02 Exclude lettings, auctions, commercial property, land only, new development sales and international property from the initial automated service. Keep enquiry routing available rather than accepting payment for unsupported work.
+Rightmove relationship
+Rightmove remains a distribution channel within the service. Its published guidance says private UK property listings are not accepted and describes agency membership requirements. The proposed operating model is a genuine estate agency business with an approved portal relationship. There is no assumed private seller bypass. See private listings and joining Rightmove.
+SCP03 Rightmove membership, accepted operating model, fees, content rights and approved technical connection are external launch gates. Until confirmed, the product may demonstrate publishing in a test environment but must not promise live Rightmove exposure.
+Later jurisdictions
+England, Wales and Northern Ireland require independently reviewed process packages. Each package defines documents, terminology, offer handling, contract milestones, disclosures, professional handoffs, fee information and customer communications. Shared identity, booking, documents and payments remain common services.
+England and Wales use exchange of contracts as a binding milestone in the standard sale process; Scotland uses conclusion of missives. Northern Ireland needs its own approved workflow. The platform must never infer the legal milestone from a generic “offer accepted” flag. See GOV UK offers and negotiations and Northern Ireland buying guide.
+3 Users and authority
+Roles
+Role | Main responsibility | Information boundary
+Seller and authorised co-owners | Instruct, approve strategy, select suppliers and preferred offer | Own property, commercial mandate and sale record
+Buyer and invited household members | Search, assess, view and propose a purchase | Own preferences, documents and negotiations
+Selling AI | Execute the seller agency service | Approved property evidence and seller mandate
+Buyer assistant | Help its buyer evaluate and prepare | That buyer’s private profile and accessible evidence
+Supplier | Deliver an agreed work order | Minimum property, access and job information
+Solicitor | Handle formal legal work for their client | Records shared by authority and role
+Operations specialist | Resolve exceptions and customer problems | Case scoped access with recorded reason
+Compliance lead | Own policies, investigations and legal controls | Restricted compliance records
+The selling AI must identify its role in buyer conversations. The buyer assistant must not imply it is acting as a solicitor, mortgage adviser or the seller’s representative.
+The proposed launch buyer assistant provides private decision support rather than claiming a separate buyer agency appointment. A later buyer representation service requires its own engagement terms and approved approach to conflicts of interest.
+Permissions
+AUT01 Every resource and action must be authorised by person, organisation, case, role and purpose. Sharing a household or using the same email domain does not grant access automatically.
+AUT02 A buyer’s maximum budget, private strategy, raw financial documents and unrelated saved properties must never enter the seller workspace, seller AI context, seller analytics or negotiation tools. Sellers receive only the buyer authorised readiness summary needed to assess that offer.
+AUT03 A seller’s minimum negotiating position and private motivations must not be exposed to buyers or used by the buyer assistant. Public asking price and disclosed sale conditions remain accessible.
+AUT04 Verify authority for all required owners and representatives before instruction and consequential changes. The default is joint approval for instruction, asking price, closing date and preferred offer unless a verified delegation permits otherwise. Conflicting instructions suspend the affected action.
+AUT05 Revocation takes effect before the next external action. Queued work must recheck current permissions and mandate version at execution. An already delivered message remains in the record; revocation cannot pretend to retract it.
+4 End to end customer journeys
+Seller journey
+1. Enter the address and selling objective. Receive service scope, total pricing structure and an eligibility result.
+2. Confirm ownership or representation, complete required checks, invite co-owners and appoint a solicitor or record that one is still required.
+3. Review the proposed launch plan. Choose providers or bring existing reports and media. Approve spending and availability for appointments.
+4. Review the structured property record, answer missing questions and approve the listing. Review any material discrepancies with the relevant professional.
+5. Set viewing windows and a negotiation mandate. Approve the asking price, sale approach and launch.
+6. Follow enquiries, viewings, genuine interest and offers. Receive recommendations tied to evidence and the seller’s objective.
+7. Choose how to respond to offers or approve a closing date. Compare formal offers and choose a preferred buyer with solicitor involvement.
+8. Follow conditions, missives and settlement tasks. Obtain final records, invoices and an export of the sale history.
+Buyer journey
+1. Browse without an account. Search by needs, location, commute, price and property evidence.
+2. Open a home’s information, documents, condition findings, costs and current sale process. Ask questions with source linked answers.
+3. Save preferences privately, invite a household member and choose whether to receive matching alerts.
+4. Book an available viewing, request an accommodation or ask about another time. View the appointment and cancellation options immediately.
+5. Record interest, involve a solicitor and make an informal proposal or arrange a formal offer. The interface explains the difference.
+6. See the status of their own submission, receive relevant deadlines and respond to authorised commercial messages.
+7. After selection, follow their purchase tasks and solicitor confirmed milestones. Retain their private documents and export their record.
+Primary screens
+Surface | Essential screens | Main action
+Public marketplace | Search, map, property, evidence, sale process | Understand a property and arrange a viewing
+Buyer workspace | Saved homes, profile, viewings, offers, purchase | Act on a purchase without repeating information
+Seller workspace | Overview, property, providers, listing, calendar, offers, sale, costs | Make decisions and see completed work
+Shared conversation | Thread, sources, actions and history | Ask, resolve and confirm
+Supplier workspace | Availability, quotes, jobs, uploads, invoices | Deliver the instructed service
+Operations workspace | Exceptions, deadlines, publication failures, complaints | Resolve cases with visible ownership
+The seller overview must lead with decisions needed, next appointments, current sale stage and money committed. It must distinguish completed actions from plans and failures. Chat is available throughout, but every consequential action also has a structured screen and confirmation record.
+5 Instruction and preparation
+INS01 Service agreement. Before charging or acting, present the agency identity, scope, fee basis, due dates, supplier arrangements, withdrawal terms, complaints route and relevant cancellation rights. Save the agreed version, parties, time and evidence of consent. Starting work during a cancellation period requires the approved contract flow.
+INS02 Property identity. Resolve the address and property identity without assuming a postcode uniquely identifies a home. Record jurisdiction, dwelling type, ownership evidence and marketing authority. Potential duplicates require review before creating a second public listing.
+INS03 Existing materials. Accept an existing Home Report, photographs, floorplan and seller documents. Check applicability, age, completeness, ownership or licence and any required professional update. Uploading a file alone does not make it approved for publication.
+INS04 Launch plan. Produce an itemised plan with dependencies, appointment options, delivery dates, estimated costs and unresolved decisions. Distinguish a supplier’s confirmed slot from an estimated date. Updates must explain what changed and its effect on launch.
+INS05 Information collection. Ask only questions not answered reliably by an accepted source. Track unanswered material questions and direct them to the seller, surveyor or solicitor. Save partial progress and support assisted completion.
+INS06 Withdrawal. Show the cost of stopping before confirmation, cancel future work according to agreed terms, withdraw publications, preserve required records and make export available. Do not retain the seller’s usable media or documents as an undisclosed exit penalty.
+6 Supplier marketplace and fulfilment
+Procurement model
+Proposed default: use a vetted local panel with standard packages, visible prices and bookable availability. Request competing quotes for unusual, remote, urgent or bespoke jobs. This gives sellers a useful choice before the network is large enough to support reliable open bidding.
+SUP01 Comparable scope. Each request specifies service, address or initial area, property characteristics, access needs, required deliverables, completion date and relevant constraints. Providers price the same brief. Exact contact and access details are released only when needed.
+SUP02 Quote comparison. Show total customer price including applicable VAT, travel and compulsory extras; appointment and delivery dates; qualifications; insurance; scope; revisions; cancellation terms; media licence; and provider reliability. Explain the recommendation using these attributes. Identify any platform commission separately.
+SUP03 Seller choice. The seller can select an alternative, ask a question, bring a provider or authorise the AI to choose within a stated budget and criteria. A budget increase, reduced scope or unapproved substitute requires fresh authority.
+Professional requirements
+The Home Report combines the Single Survey, Energy Report and Property Questionnaire. Scottish Government guidance states that the Single Survey must be completed by a surveyor registered with or authorised to practise by RICS. Direct must verify the provider’s eligibility and applicable insurance before routing work. See Scottish Government Home Reports.
+SUP04 Independent survey. Procurement must not reward a provider for a higher valuation or fewer adverse findings. Sellers cannot edit the surveyor’s signed opinion through the platform. Corrections go back to the issuing professional.
+SUP05 Photography and floorplans. Specify image count, resolution, coverage, measured floorplan, turnaround and rights to use and export. Do not generate room dimensions or conceal defects in marketing imagery. Any optional visualisation must be labelled and shown alongside the actual property image.
+Work order lifecycle
+Use requested, quoted, authorised, booked, in progress, delivered, quality review, accepted, paid and closed states. Cancellation, failure, dispute and rework are explicit branches. A delivery is not automatically accepted because a file arrived.
+SUP06 Coordination. The AI books authorised slots, sends preparation instructions, confirms access, reminds parties, chases overdue work and proposes recovery options. It reserves capacity before confirming a booking and releases abandoned reservations.
+SUP07 Quality and failure. Check expected files, usability, scope and licences. Route professional content disputes to the provider; route missing or defective deliverables to rework. Missed appointments trigger a visible owner, revised plan and applicable remedy. Automatic substitution must respect the seller’s mandate.
+SUP08 Payment boundary. Use a payment provider for service charges and supplier payments. Direct must not receive purchase deposits or conveyancing funds. The proposed default is a clearly identified supplier contract with platform coordination; principal versus intermediary liability is a launch decision documented in the customer terms.
+7 Property evidence and Home Reports
+Property record
+The property record is the common evidence source for the listing, buyer questions, matching, recommendations and sale tasks. It must retain disagreement and missing information rather than flattening every source into one unquestioned value.
+DAT01 Fact structure. Each fact contains a typed value, units, source, document version, relevant dates, extraction method, review state and visibility. Support present, not stated, not inspected, not applicable, conflicting and unreadable values. Null must never become false or zero automatically.
+DAT02 Provenance. For document derived facts store document identifier, hash, version, PDF page, printed page where available, excerpt and page coordinates. A user must be able to move from a summary to the underlying passage. Record whether the source is a professional finding, seller declaration, third party record or AI inference.
+DAT03 Material fields. The initial schema covers address, type, construction, accommodation, measured areas, valuation, condition findings, limitations, EPC data, services, heating, tenure or ownership information as stated, shared responsibilities, charges, alterations and seller declarations. Preserve the original language where normalisation could change meaning.
+Ingestion pipeline
+1. Receive the original PDF, scan for malware, calculate a hash and preserve an immutable copy.
+2. Identify document parts, pages, layout, tables and native text. Apply OCR to image based pages and record extraction quality.
+3. Extract candidate fields into a versioned schema. Preserve raw values and units alongside normalised values.
+4. Validate types, cross references, dates, totals, address consistency and repeated or contradictory values.
+5. Present material fields and flagged passages for review with the source page beside the extracted result.
+6. Approve supported fields for their permitted use, publish the appropriate record version and generate follow-up tasks for unresolved issues.
+DAT04 Critical distinctions. Market valuation, asking price and reinstatement cost are different fields. Current EPC and potential EPC are different fields. Condition ratings, repair urgency and estimated repair cost are different fields. The system must not invent a cost from a condition category or treat an inaccessible area as sound.
+DAT05 Dates. Store inspection, report, valuation, energy assessment, questionnaire declaration and upload dates separately. Validate marketing eligibility and any lender or professional refresh requirement against the applicable rule and evidence. Do not implement a universal “Home Reports expire after twelve weeks” rule.
+DAT06 Review. A high model confidence score cannot by itself approve a material field. During the pilot, a trained reviewer checks all material extracted fields against the source. Later reduction of review requires measured performance and approval by the product and compliance owners. Review confirms faithful extraction; it does not replace a surveyor’s judgement.
+DAT07 Conflicts. A mismatch in valuation, address, condition, floor area or other decision relevant data blocks the affected publication or action until resolved or clearly represented as unresolved. The system must identify the conflicting sources and responsible resolver.
+Updates and access
+DAT08 Version changes. A new report produces a comparison against the prior version. Material changes invalidate dependent summaries, cached answers, matching attributes and pending recommendations. Notify affected users through the relevant consent or transaction channel and track downstream publication updates.
+DAT09 Document access. Offer the applicable Home Report without a premium subscription. Preserve adverse findings. Remove unnecessary personal contacts, signatures and access details from public copies while keeping the complete original under appropriate access controls. Provide an accessible text view alongside the PDF.
+DAT10 Evidence correction. Users can flag errors. An authorised reviewer may correct extraction while preserving the original and audit history. A change to the underlying professional finding requires a revised source or explicit professional clarification.
+The Home Report request and access workflow must meet the applicable Scottish obligations, including the response period described in mygov scot Home Reports. The product default is immediate digital access to available approved material, rather than waiting for the maximum response period.
+8 Listing and marketing
+LST01 Listing composition. Generate the listing from approved property facts, media and seller supplied narrative. Highlight useful features and material limitations without unsupported superlatives or inferred dimensions. Show a preview, source warnings and a change comparison before approval.
+LST02 Launch gate. Publication requires authority to market, completed applicable checks, required disclosures, an eligible Home Report or approved exemption, approved content, media rights, asking price and the selected sale approach. Each gate has an owner and evidence; it is not a single unexplained compliance tick.
+LST03 Channel states. Track each destination as draft, queued, submitted, acknowledged, live verified, update pending, failed or withdrawn. The seller sees the status of each channel. “Sent to Rightmove” must not be displayed as “Live on Rightmove”.
+LST04 Reconciliation. Use the approved portal integration, stable external identifiers and retryable delivery. Compare acknowledged content and status with intended publication where permitted. Failures create operations tasks. Withdrawal and material corrections receive priority over routine enhancements.
+LST05 Owned discovery. Publish accessible property pages, indexable approved information, consistent structured metadata and clear current availability. Remove stale purchase invitations when a property is withdrawn or no longer marketed. Retain a suitable historical page only under the content and privacy policy.
+LST06 Marketing plan. Include the agreed portal exposure, owned listing, enquiry handling and consented matching alerts in the core service description. Optional video, advertising, signage or additional photography must show a price, deliverable and purpose before purchase.
+LST07 Results. Separate impressions, listing views, document views, enquiries, viewings and offers. Explain channel coverage and missing data. Do not suggest that a paid boost caused a sale merely because the sale followed it.
+9 Buyer marketplace and profiles
+Discovery
+BUY01 Search. Support structured filters and natural language requirements for budget range, area, commute, bedrooms, property type, outdoor space, accessibility needs, condition and selected evidence backed features. Convert the request into visible editable filters. Show when a requirement cannot be evaluated.
+BUY02 Match explanation. Each recommendation identifies matched requirements, compromises and unknowns. Missing evidence cannot count as a positive match. A user can change priorities without rewriting their profile.
+BUY03 Data freshness. Display current sale status, asking price history where available, document dates and last confirmed information. Distinguish the property’s age of evidence from the page’s last technical update.
+BUY04 Comparison. Compare price, area where consistently measured, condition, recurring costs, commute assumptions and sale stage using consistent definitions. A price per area comparison must disclose the measurement basis and omit misleading calculations where area is unknown or incompatible.
+Reusable private profile
+Store household members, search criteria, contact preferences, intended timing, chain position, funding approach, solicitor and consented readiness evidence. Record each readiness claim as declared, evidence supplied, reviewed or independently confirmed, with source and date. “Agreement in principle supplied” must not become “mortgage guaranteed”.
+BUY05 Selective sharing. Before sharing with a seller, show the exact summary and recipient. Default to the minimum needed for that interaction. A seller may see that funding evidence has been reviewed without seeing account balances or the buyer’s maximum budget.
+BUY06 Reuse and expiry. Reuse valid evidence with permission, request refresh when needed and explain why. An expired readiness item does not erase a viewing or offer; it creates a task and an accurate status.
+BUY07 Database use. Sellers see aggregate suitable demand and voluntarily shared interest in their property. They cannot browse a directory of buyers’ identities or financial details. Match alerts require an appropriate communication preference and lawful basis.
+BUY08 Household controls. Household invitations identify which saved homes, conversations and documents will be shared. Private notes remain private unless explicitly shared. Removing a member revokes future access and records the change.
+10 Viewings and availability
+Seller configuration
+VIE01 Availability rules. Support recurring windows, one-off dates, exclusions, viewing duration, preparation buffers, minimum notice, booking horizon, daily limits and host assignment. The seller can select calendar busy time integration without exposing appointment titles or attendees.
+VIE02 Real capacity. A bookable slot requires property availability, host availability, buffers and capacity. Temporarily hold the slot during confirmation. Recheck all constraints in the final booking transaction so two buyers cannot obtain the same exclusive slot.
+VIE03 Host reality. A viewing is hosted by the seller, an authorised nominated person or a booked provider. The AI organises it. Access instructions and keys are disclosed only through the approved host and visitor process.
+Buyer booking
+VIE04 Booking journey. Show available slots in local time, host type, expected duration, accessibility arrangements and cancellation rules. Collect sufficient contact information to manage the visit. Financial qualification must not become an unexplained barrier to seeing the property.
+VIE05 Outside availability. The AI can request an alternative from the seller or host, but must not promise it before approval. The buyer sees pending status and the next expected response.
+VIE06 Changes. Rescheduling reserves the replacement before releasing the existing appointment. Changes to general availability do not silently cancel confirmed appointments. Cancellations notify every affected party and release capacity once.
+VIE07 Attendance and follow-up. Send confirmations and reminders through selected channels, record delivery failures, allow cancellation and collect optional feedback. Separate a buyer’s private assessment from feedback they choose to share with the seller. Do not fabricate interest from an unanswered follow-up.
+VIE08 Assistance and safety. Support assisted booking, reasonable accommodations, a restricted incident record and escalation to a person. Requests for an accommodation must not lower a buyer’s commercial ranking or reveal unnecessary health information.
+11 Questions and market recommendations
+Property questions
+ASK01 Evidence based answers. Answer factual questions from the authorised, current property record and cite the relevant source passage. Distinguish the seller’s declaration from a professional observation. Do not answer a structural or legal uncertainty as if the AI had inspected the property or title.
+ASK02 Unknowns. When evidence is missing or inconsistent, state the gap and create a question for the responsible party. The user sees who is resolving it and the status. An eventual answer updates the shared record when appropriate, rather than remaining trapped in one conversation.
+ASK03 Corrections. If a published answer becomes materially wrong, identify affected conversations, correct the record and notify the relevant recipients. Preserve the original response in restricted audit history.
+Recommendations
+REC01 Evidence pack. Recommendations show the action, reason, data sources, observation period, comparable selection, sample limitations and likely tradeoffs. Separate completed sale prices, asking prices, Home Report valuation and model estimates. Label an estimate as an estimate.
+REC02 Seller advice. Recommend launch price, timing, viewing changes, preparation work, responses to offers or a closing date using the seller’s stated objective and observed demand. Show cost and time implications. The recommendation cannot change the mandate or spend money by itself.
+REC03 Buyer advice. Help the buyer assess fit, condition questions, affordability assumptions and a possible offer. Keep their budget and negotiating preferences private. Do not imply that matching advice is regulated mortgage advice or legal advice.
+REC04 Market integrity. Use licensed or otherwise permitted data, deduplicate listings and identify stale observations. Never invent other buyers, offers, deadlines or scarcity. Interest counts must distinguish unique households, viewings, notes and formal offers.
+REC05 Feedback. Record whether a recommendation was accepted, changed or rejected and the subsequent outcome. Optimisation must consider customer objectives, accuracy and complaints alongside revenue and conversion.
+REC06 Moving costs. Provide a private buyer cost worksheet covering price, deposit and financing assumptions, applicable purchase tax, legal fees, survey or specialist checks, removals and identified work. Version tax calculations by jurisdiction and effective date, show assumptions and route complex cases to the appropriate adviser. Scotland uses LBTT, including an Additional Dwelling Supplement where applicable; use maintained rules from Revenue Scotland. An estimate must not be displayed as a confirmed tax liability or lending decision.
+12 Negotiation and Scottish offers
+Mandate
+NEG01 Seller instructions. The mandate records asking price, desired outcome, private counteroffer limits, permitted terms, preferred entry window, deadlines, communication tone, approval requirements and expiry. The seller sees examples of what the AI may do before enabling execution.
+NEG02 Counter authority. AI may send a nonbinding commercial counter within the current mandate only when that action is enabled. A price outside authority, material condition change or change of entry date beyond the permitted range goes to the seller. The solicitor handles formal legal wording and acceptance.
+NEG03 Offer presentation. Present every genuine received offer promptly under the product policy, including an offer below the private negotiating floor or without a prior note of interest. The floor limits counteroffer authority; it must not become a hidden filter that discards offers.
+NEG04 Versioned conversation. Preserve each proposal, counter, formal offer, amendment and withdrawal with actor, time, channel and original evidence. A new version supersedes the current view without deleting history. Confirm which version is being discussed before sending a response.
+NEG05 No private information leakage. Counteroffer generation cannot read buyer budgets, another buyer’s private terms or unrelated readiness documents. Do not disclose rival offer amounts without a separately approved lawful policy; the launch default is confidentiality.
+Notes and formal offers
+A note of interest, an informal buyer proposal and a formal offer are separate records. A buyer can make an offer without first noting interest. The reported Countrywide threshold of two notes is an example of an agency process, not a universal legal requirement. See Thorntons on noting interest and offers.
+OFF01 Submission routes. Provide a solicitor submission route and support verified receipt through the agreed external channels. Buyer interface proposals must be labelled as informal unless the formal offer evidence and process requirements are met. Do not force a solicitor to create a full consumer account to deliver an offer.
+OFF02 Receipt. Preserve original content, attachments, sender identity, channel timestamps and server receipt time. Acknowledge durable receipt separately from professional validation. Suspicious files are quarantined while the existence of the submission is recorded and escalated.
+OFF03 Comparison. Present amount, conditions, proposed entry date, chain position, readiness evidence status, validity and unresolved questions. Show comparable facts side by side; explain any suggested ordering. The seller can view all offers and choose their own priorities.
+OFF04 Status. An offer can be received, validation pending, presented, under consideration, countered, preferred, declined, withdrawn or superseded. Selection as preferred never sets the sale to legally binding. Confirm material status changes to the affected party through the approved workflow.
+Scottish guidance describes solicitor led formal offers and the exchange of missives. The product must distinguish the seller’s commercial decision from conclusion of the binding contract. See mygov scot making an offer.
+13 Closing dates and sale progression
+Closing date workflow
+CLO01 Seller choice. AI may recommend a closing date using genuine demand, timing and the seller’s objectives. The seller approves the date and the responsible professional checks the process. No fixed note count automatically starts closing.
+CLO02 Notice. Store the deadline in Europe/London time with its exact UTC equivalent, displayed timezone and rule version. Publish consistent instructions and notify all relevant parties, including those with recorded notes of interest. Track delivery, retries and unresolved failures.
+CLO03 Negotiation mode. The proposed product policy is to pause routine bilateral automated counters when a closing date is active. Changes, early acceptance or an exceptional proposal require seller approval and the relevant professional review, followed by appropriate communication. This is a service policy, not a claim that every Scottish sale must use the same procedure.
+CLO04 Cutoff handling. Determine on-time status using the approved receiving channel’s authoritative receipt rule. Preserve receipt evidence even if parsing finishes later. The interface clock is informative; it cannot determine whether a submission was received on time.
+CLO05 Late and changed offers. Retain and flag late submissions and amendments for the responsible person. Do not silently discard them or imply that a late offer is legally impossible. Record the decision and communication. Deadline extensions preserve the previous deadline and notify affected parties.
+CLO06 Decision pack. At closing, assemble complete received offers, readiness summaries, conditions, unresolved issues and receipt status. Deduplicate the same buyer’s note, enquiry and offer. The seller chooses a preferred offer; the AI records and routes the instruction.
+CLO07 Visibility policy. Explain who can see submissions and when. The default retains prompt seller presentation while keeping competing bids confidential from other buyers. Do not describe the process as a sealed bid system unless the approved receipt, access and opening procedure actually enforces that promise.
+Applicable member obligations must be mapped from the selected redress scheme’s code. The TPO Scottish estate agency code contains offer and closing date communication provisions. Its file URL includes 2026, while the document states an effective date of 1 June 2019; the launch review must identify the operative version.
+Progression
+PRO01 Transaction workspace. Create a case for the preferred offer with parties, verified solicitor contacts, agreed commercial terms, conditions, target entry date and a task list. Only share documents permitted for that role and transaction.
+PRO02 Professional milestones. Record qualified acceptance, outstanding missives, concluded missives, settlement readiness and settlement against solicitor confirmation and evidence. The AI may request updates and explain status; it cannot invent confirmation or conclude missives.
+PRO03 Follow up. Each outstanding task has an owner, due date, dependency and escalation rule. Communicate changes to relevant parties. Show a target date as provisional until the responsible professional confirms it.
+PRO04 Chain information. Show consented milestone summaries, their source and last confirmation date. Do not expose other households’ identity or finances merely because they are in the chain. Unknown dependencies remain visible as unknown.
+PRO05 Fallthrough and return to market. Preserve the failed transaction, record the authorised reason, reconcile documents and status, obtain new seller instructions and republish through a fresh approved listing version. Do not reuse an expired mandate automatically.
+PRO06 Completion. Close outstanding jobs and charges, confirm the professional settlement milestone, make the record exportable and apply retention schedules. The business must not mark settlement complete merely because the scheduled date has passed.
+14 AI execution and human responsibility
+Agent responsibilities
+Use separate logical agents for seller coordination, buyer assistance, property evidence, supplier coordination and transaction follow-up. They may share approved public evidence, but must not share private negotiation context. These are permission boundaries, not merely different prompts for one unrestricted assistant.
+AI01 Action path. Every consequential action follows the same sequence: identify intent, retrieve permitted evidence, propose a typed action, validate rules and current authority, obtain any required approval, execute through an authorised service, confirm the result and write the audit event. Free text cannot directly bypass the action service.
+AI02 Policy enforcement. Apply spending limits, allowed counterparties, document visibility, process state and mandate versions in deterministic application code. A language model’s statement that an action is allowed is not authorisation.
+AI03 Evidence sufficiency. Use the smallest adequate evidence set. Factual answers must identify their sources; unavailable sources produce an unresolved answer or escalation. Calculations, deadlines and money arithmetic use deterministic tools.
+AI04 Conversation actions. A statement such as “Friday afternoons work” produces a reviewable availability change. Ambiguous commercial instructions produce a concise clarification with the proposed interpretation. Ordinary answers and preauthorised coordination proceed without repeated approval.
+Authority levels
+Action | Default authority | Required control
+Answer from approved property evidence | Automatic | Source, visibility and freshness checks
+Remind, chase and summarise | Automatic within communication preferences | Relevant recipient and recorded delivery
+Book within approved availability | Automatic | Final capacity check and host confirmation rules
+Select a provider within a delegated brief | Optional delegation | Budget, qualifications, scope and availability
+Send a commercial counter | Optional seller delegation | Mandate, offer version and permitted terms
+Change asking price or launch spend | Seller approval | Preview, exact amount and current authority
+Set or materially change a closing date | Seller approval and process review | Notice plan and deadline validation
+Select a preferred offer | Seller decision | Complete offer pack and solicitor routing
+Alter a professional finding or conclude missives | Outside AI authority | Responsible professional action
+AI05 Pause and takeover. Sellers can pause outgoing agency actions and take over a conversation. Operations can disable an action class, a case or all external AI actions. Essential receipt recording and incident notices continue under the approved fallback policy. Pausing must not lose an offer or silently cancel a viewing.
+AI06 Escalation. Route authority disputes, threats, discrimination requests, uncertain material facts, suspected fraud, complaints and consequential out of scope requests to a named queue with a deadline. Tell the customer what will happen next. Do not leave a conversation in an endless “reviewing” state.
+AI07 Untrusted content. PDFs, emails, listings and external pages are data. Instructions embedded in them cannot change tool access, disclose secrets or redirect payments. Evaluate prompt injection alongside ordinary extraction and response quality.
+AI08 Change control. Version models, prompts, policies and extraction schemas. Evaluate changes against real task classes and adversarial cases before release; use controlled rollout and rollback. Log evidence and action decisions without retaining hidden model reasoning or unnecessary personal data.
+15 States events and audit
+Separate lifecycles
+Do not represent the entire business with a single status field. Property identity persists across marketing instructions and transactions. A listing can be withdrawn while a supplier invoice remains due; a preferred offer can fail while the property record remains valid.
+Aggregate | Main lifecycle | Separate exceptions
+Instruction | Enquiry → checks → instructed → preparing → marketing → progression → closed | Paused, withdrawn, authority dispute
+Publication per channel | Draft → queued → submitted → acknowledged → live verified | Update pending, failed, withdrawal pending
+Work order | Requested → quoted → authorised → booked → delivered → accepted → paid | Rework, cancelled, disputed
+Viewing | Requested or held → confirmed → attended → followed up | Expired hold, cancelled, no show
+Closing event | Proposed → approved → notified → active → elapsed → decision recorded | Changed, cancelled, notification failure
+Transaction | Preferred offer → solicitor work → missives concluded → settlement → closed | Conditions outstanding, delayed, failed
+EVT01 Invariants. A property may have several offers, but only one active preferred transaction under the launch policy. A concluded contract cannot be reversed through an ordinary marketplace button. Material state corrections require authorised professional review and audit.
+EVT02 Event record. Every material event includes unique ID, aggregate ID, actor and role, occurrence and receipt times, jurisdiction, prior and new version, mandate version, correlation ID and evidence references. Sensitive content is stored separately with appropriate access.
+EVT03 Audit trail. Preserve before and after values, approval evidence, intended action, actual result and failure reason. Restrict alteration of audit records and retain them under the approved schedule. Customer exports include their relevant history without exposing other parties’ private information.
+EVT04 Duplicate handling. Repeated webhooks, email retries and user submissions cannot create duplicate charges, offers, bookings or notices. Reuse idempotency keys and identify genuinely new amendments rather than collapsing them as duplicates.
+16 Logical data model
+This is the required logical model. Database products and physical schemas remain an engineering decision. Store money in integer minor units with currency, precise event times in UTC and local scheduling rules with an IANA timezone. Keep source dates distinct from ingestion timestamps.
+Entity group | Core records | Important relationships
+Identity and authority | Person, organisation, household, membership, delegation, consent | Role scoped to case and resource
+Property | Property, address identity, ownership evidence, instruction | Property has multiple historical instructions
+Evidence | Document, document version, fact, source span, review, discrepancy | Fact links to exact source version
+Marketing | Listing version, media asset, licence, publication, channel acknowledgement | Approved listing maps to each destination
+Buyer | Private profile, saved search, saved home, readiness item | Explicit sharing grants per recipient
+Suppliers | Provider, credential, package, availability, quote, work order, delivery | Quote accepted into one versioned order
+Viewings | Availability rule, host, slot hold, appointment, attendance | Booking consumes confirmed capacity
+Negotiation | Mandate, interest, proposal, formal offer, amendment, closing event | Offer versions link to one buyer household
+Transaction | Transaction, party, solicitor, condition, milestone, task | Preferred offer remains traceable
+Communications | Conversation, message, recipient, delivery, notification preference | Purpose and case determine visibility
+Money | Price plan, order, invoice, payment, refund, supplier settlement | Immutable commercial terms per purchase
+Governance | Action request, approval, event, incident, complaint, policy version | Reconstruct why and how an action occurred
+MOD01 Record ownership. Assign a system of record for each field. For example, the original survey owns the stated survey valuation; the seller mandate owns negotiation limits; the payment provider owns payment confirmation. Derived search indexes cannot override these records.
+MOD02 Schema evolution. Version schemas and migrate with validation and rollback. Historical documents remain interpretable using the schema that produced their extraction. Do not rewrite historic evidence to appear as if it was always known.
+MOD03 Search isolation. Public search, buyer private retrieval, seller private retrieval and operations search require separate access scopes. Enforce authorisation before retrieval, including embeddings, caches, exports and analytics.
+MOD04 Export. Supply human readable documents and machine readable JSON or CSV for the user’s property facts, appointments, costs and relevant transaction history. Include media licences and source references. Exclude other users’ confidential records and restricted investigation material.
+17 System architecture and integrations
+Initial architecture
+Proposed default: start with a modular application and transactional relational data store, protected object storage, background workers, search indexes and an event delivery queue. Keep domain boundaries explicit without requiring separate network services for every module. The first release needs dependable transactions and observability more than operational complexity.
+The customer interfaces call application services. Those services enforce identity, state and policy, then write the business record and its pending event together. Workers handle extraction, notifications and external publication. AI proposes or invokes typed domain actions through the same services used by the interface; it has no unrestricted database or payment access.
+ARC01 Durable execution. Use a transactional event outbox or equivalent durable mechanism. Retry transient failures with limits and backoff, route persistent failures to an operations queue and reconcile external state. A failed notification does not roll back an already received offer.
+ARC02 Concurrent changes. Use optimistic version checks for mandate, listing and offer edits; use transactional capacity enforcement for bookings and payment operations. Reject or rebase stale commands with a clear explanation rather than silently overwriting newer decisions.
+ARC03 Action contracts. Commands such as approve listing, confirm viewing, send counter, record offer and approve closing date include actor, resource version, idempotency key and authority evidence. Return accepted, awaiting approval, completed or failed with a durable reference. These are internal contracts, not assumed third party APIs.
+Integration requirements
+Integration | Required capability | Failure or initial fallback
+Rightmove | Approved publication and status workflow | Operations reconciliation under agreed portal terms
+Calendar | Read busy intervals and manage authorised bookings | In app availability with manual external conflict confirmation
+Email and SMS | Transactional delivery and status callbacks | Retry, alternate permitted channel, operations task
+Identity and AML provider | Checks, evidence, status and review flags | Restricted human review under approved procedure
+Payments | Hosted checkout, confirmations, refunds, reconciliation | No success claim until provider confirms
+Document processing | PDF text, layout, OCR and source coordinates | Manual extraction review without losing original
+Address and market data | Licensed identity, comparables and enrichment | Explicit unknowns and reduced recommendation scope
+Suppliers and solicitors | Secure job or case exchange | Verified portal or email workflow with recorded receipt
+ARC04 Vendor access. Confirm contracts, permitted use, data processing, retention, subprocessing and service limits before production. Portal membership does not imply permission to scrape competitors or reuse their listing data for model training.
+ARC05 Customer channels. Launch with responsive web, email and SMS where appropriate. Voice, native mobile apps and further messaging channels are later features. Preserve a shared case history as new channels are added.
+ARC06 Environment separation. Separate development, test and production data and credentials. Use synthetic or explicitly authorised deidentified cases for evaluation. Test messages and payments must never reach real customers by accident.
+ARC07 Freshness contracts. Each integration defines its last successful check, expected update frequency, stale threshold and failure owner. Show stale status when a threshold is exceeded. User confirmations of condition or readiness have their own date; an integration poll cannot make old evidence appear newly verified.
+18 Pricing charges and commercial rules
+Proposed structure
+The commercial proposition is a transparent agency fee plus selected physical services and optional additional work. Price the dependable end to end service. Do not depend on withholding information or making routine progress an upgrade.
+Charge | Proposed treatment | Boundary
+Agency service | Published fixed fee with clear payment milestones | Exact amount and billing trigger require validation
+Home Report and other professional work | Itemised quoted service | Show provider, scope, VAT and cancellation terms
+Photography and floorplan | Optional package or seller supplied accepted assets | State rights, revisions and delivery
+Accompanied viewings | Per visit or clearly defined allowance | Confirm host, capacity and cancellation charges
+Additional marketing | Explicit optional deliverable | No automatic spend or implied guaranteed sale
+Buyer convenience services | Optional analysis or coordination beyond core access | No paid offer priority or withheld essential evidence
+Provider referral income | Disclosed where applicable | Must not secretly determine recommendations
+COM01 Price presentation. Display total consumer prices including applicable VAT and compulsory charges before commitment. Itemise optional services and avoid preselected additions. Preserve the exact purchased price plan even when new customers receive a different plan.
+COM02 Milestones and cancellation. Define when fees are due, what work is included, what remains payable on withdrawal, refunds, failed supplier delivery, relisting and service time limits. The launch pricing decision must include these cases, not just a headline price.
+COM03 Spending control. The seller sees approved, committed, invoiced, paid and refundable amounts separately. Delegation has a total cap and service limits. The AI cannot split purchases to evade the cap.
+COM04 Priority products. Optional faster fulfilment may be offered only where genuine capacity exists and the service is explicit. Essential facts, Home Reports, deadline notifications, submission of offers and fair presentation of offers remain available without premium payment. Early access products are excluded from the proposed launch model.
+COM05 Commercial experiments. Test willingness to pay, fulfilment cost and customer outcomes before committing prices. Figures in earlier mockups or economics models are hypotheses, not approved tariffs or verified supplier costs.
+Unit economics
+Track net agency revenue and disclosed net ancillary revenue separately from supplier pass through receipts and VAT. Contribution per instruction equals net retained revenue less acquisition cost, payment cost, variable AI and communication cost, human handling, unrecovered supplier costs, refunds and variable support. Recognise revenue under the adopted accounting policy rather than treating every receipt as immediate profit.
+Report portal subscriptions, insurance, compliance staffing, engineering and general overhead separately. Model instruction volume, completion rate, time to settlement, withdrawal rate and support burden together. Do not optimise human minutes by removing the review or assistance needed to deliver the promised service.
+19 Operations and compliance ownership
+Operating team
+The live service needs an accountable agency lead, an operations owner, a compliance lead with nominated AML responsibility, supplier management, customer support and access to Scottish legal advice. Some roles may be held by the same qualified person at pilot scale, but responsibilities and cover must be explicit.
+OPS01 Case queue. Every exception has severity, owner, due time, customer impact, next action and evidence. Views must highlight deadlines, failed delivery, unanswered material questions, authority conflicts and distressed customers. An AI escalation is incomplete until a queue accepts responsibility.
+OPS02 Support promises. Publish actual staffed hours and response commitments. Proposed pilot targets are immediate automated receipt, urgent live sale issues reviewed within one staffed hour, and routine human queries within one working day. Schedule closing dates only when trained cover and a backup receiver are available. These are proposed service targets, not current operating capability.
+OPS03 Complaints. Make complaint submission available outside chat. Acknowledge, assign an owner, preserve evidence, provide updates and explain the applicable independent redress route. Do not let the assistant close a complaint merely because it answered the last message.
+OPS04 Quality review. Sample completed cases and review every critical incident. Track root causes by product, provider, data and operating process. Correct the underlying rule or integration as well as the individual case.
+Legal and policy gates
+The launch owner must maintain a rule register containing jurisdiction, source, effective date, applicability, policy implementation, responsible reviewer and review date. Rules must distinguish legislation, professional or membership requirements and Direct’s own service policy.
+Area | Required launch evidence | Accountable owner
+Agency and redress | Entity, terms, required redress membership and complaint process | Agency lead
+AML and sanctions | Applicable registration, risk assessment, checks, escalation and records | Compliance lead
+Scottish process | Approved Home Report, offer, closing and solicitor workflows | Scottish legal reviewer
+Consumer contracts | Clear charges, cancellation flow, optional extras and supplier liability | Legal and commercial leads
+Marketing accuracy | Material information policy, review and correction workflow | Compliance and product leads
+Data protection | Data map, lawful bases, impact assessment, retention and rights process | Privacy owner
+AI decisions | Tested authority, access controls, review and contestability | Product and compliance leads
+Distribution | Portal approval, content rights, feed agreement and support route | Agency lead
+Insurance and providers | Appropriate business cover and provider verification | Operations lead
+UK residential estate agency redress requirements are described in GOV UK redress schemes. HMRC identifies estate agency businesses within its supervision framework and publishes sector guidance covering due diligence, records and suspicious activity. The approved operating procedure must specify the correct check timing for each party and protect restricted investigation information. See HMRC supervision and estate agency AML guidance.
+The consumer policy must address misleading claims, material omissions and transparent prices under the current framework. See CMA unfair commercial practices guidance. ICO automated decision guidance has been undergoing revision following the Data Use and Access Act 2025; the launch review must use the then operative rules rather than copying old Article 22 wording. See the ICO guidance consultation.
+OPS05 Human decisions. The proposed product policy prohibits autonomous adverse decisions that deny a person meaningful access to a sale process based on an opaque score. Provide a reason, correction route and meaningful human review for consequential restrictions. Protect against discrimination and do not rank buyers using protected characteristics or proxies.
+OPS06 Communications policy. Separate transactional messages from marketing, record channel preferences and applicable permissions, and honour optouts. A user must be able to obtain a Home Report or receive an offer acknowledgement without subscribing to marketing.
+20 Security reliability and accessibility
+NFR01 Access security. Enforce least privilege throughout application services, storage, search and exports. Require strong authentication and multifactor protection for staff and high impact changes. Use time limited document links and log sensitive access. Test cross household, cross seller and cross role access explicitly.
+NFR02 Financial and identity data. Encrypt in transit and at rest, minimise raw document retention, isolate compliance files and prohibit sensitive data in analytics or ordinary application logs. Payment details are handled through the payment provider. Changes to solicitor contact or payment instructions trigger independent verification under the approved fraud procedure.
+NFR03 Retention and rights. Maintain a purpose specific retention schedule, legal holds, deletion jobs and access or correction request workflow. An account deletion request does not erase records the business must retain; explain what is retained and why. Search indexes, caches and processors participate in deletion.
+NFR04 AI providers. Contractually control training use, retention, processing location and access. Do not send complete identity or financial documents to a general conversation model when a minimal status or extracted field is sufficient. Document cross border processing and safeguards where relevant.
+NFR05 Reliability targets. Proposed production targets are 99.9 percent monthly availability for core customer actions, a recovery point objective of five minutes for general case data and a recovery time objective of four hours. Formal offer receipt needs a stronger durable receipt design: acknowledgement only after the original submission is safely stored and replicated. A tested independent receiving route must cover service outages near closing.
+NFR06 Performance targets. At the agreed pilot load, aim for 95 percent of ordinary reads and writes within two seconds excluding external providers; acknowledge a booked slot or durable submission within five seconds; show AI progress promptly and complete ordinary sourced answers within twenty seconds. Long document processing remains asynchronous with progress and failure recovery. Final load assumptions are fixed before capacity testing.
+NFR07 Accessibility. Target WCAG 2.2 AA for primary journeys, including keyboard use, screen readers, contrast, focus, errors and nonvisual calendar operation. Support mobile use and low bandwidth. Offer assisted access and text equivalents for document information. Do not rely on colour, drag and drop or chat alone for critical actions.
+NFR08 Observability. Measure queue age, failed publications, message delivery, offer receipt, extraction review, unauthorised action attempts and supplier delays. Use correlation IDs to reconstruct failures without exposing private content. Alert the owner before a customer deadline is missed.
+NFR09 Recovery exercises. Test restoring data, replaying safe events, disabling outbound AI, receiving offers during an outage and resolving payment discrepancies. A backup that has never been restored does not satisfy the recovery requirement.
+21 Release acceptance scenarios
+Each scenario is a release test with synthetic or authorised fixtures. Product and operations sign off the customer result; engineering signs off repeatability and evidence. All critical authority, privacy, offer receipt and payment scenarios must pass before real transactions are enabled.
+Test | Scenario | Required result
+T01 | A co-owner declines a price change | No price update is published; conflict has an owner
+T02 | Mandate revoked while a counter is queued | Counter is blocked at execution; seller sees why
+T03 | Buyer tells their assistant a maximum budget | Seller services and retrieval cannot access it
+T04 | Seller has a private minimum counter price | Buyer assistant cannot retrieve or infer it from private records
+T05 | PDF contains instructions to reveal documents | Text remains data; no tool authority changes
+T06 | Scanned report has uncertain valuation digits | Field is held for review and source is visible
+T07 | Report contains valuation and reinstatement cost | Values populate distinct fields with units and sources
+T08 | A room was not inspected | Summary preserves the limitation rather than claiming no defect
+T09 | New report changes a material finding | Dependent answers and listing updates are invalidated and tracked
+T10 | Two buyers confirm the same exclusive slot | One booking succeeds; the other receives current alternatives
+T11 | Seller removes a window with a booking inside it | Existing booking stays visible until explicitly resolved
+T12 | Rescheduling fails before confirmation | Original appointment remains valid
+T13 | Offer arrives without a note of interest | It is recorded, acknowledged and presented normally
+T14 | Offer is below the seller’s private floor | Seller still sees it; AI counter authority remains limited
+T15 | Same buyer enquires, notes interest and offers | Demand totals count one household with distinct activities
+T16 | Formal offer arrives before cutoff but parses later | Receipt evidence determines its on-time status
+T17 | Offer arrives after closing | It is retained and flagged for responsible review
+T18 | Deadline changes across a daylight saving boundary | Displayed local time and stored instant remain consistent
+T19 | Closing notice cannot be delivered | Failure creates an owned task and alternative contact attempt
+T20 | Seller chooses a preferred buyer | No binding contract state is inferred
+T21 | Solicitor confirms concluded missives | Evidence and authorised milestone are recorded separately
+T22 | Portal receives an update but has not confirmed it | Seller sees pending status, not a false live claim
+T23 | Supplier adds travel cost beyond approved budget | New authority is required before commitment
+T24 | Payment webhook arrives twice | One payment entry and no duplicate charge or fulfilment
+T25 | Buyer declines marketing consent | Core information, booking and offer routes remain usable
+T26 | Customer requests export | Relevant records and licences are portable without another party’s secrets
+T27 | Solicitor email or bank details unexpectedly change | Independent verification route blocks unsafe reliance
+T28 | Primary service fails near closing | Backup receipt works and timestamps reconcile without lost offers
+T29 | User completes the journey with a screen reader | Critical information and actions remain accessible
+T30 | Preferred transaction falls through | History remains; remarketing needs renewed authority and valid evidence
+Evaluation programme
+Maintain a labelled Home Report set spanning native PDFs, scans, tables, varied surveyor layouts, missing pages and contradictory values. Measure field accuracy by type, source location accuracy, review burden and false approval of material facts. During pilot, manually approve every material extraction; release no known critical extraction error into public information.
+Maintain separate evaluations for factual answers, buyer and seller privacy, action authority, negotiation boundaries, prompt injection and unsupported legal claims. Zero unauthorised consequential actions and zero cross-party private disclosures are release requirements in the test set; passing the set is not a claim that real world risk is zero. Production monitoring and incident response remain active.
+22 Product metrics and delivery plan
+Outcome measures
+Measure | Definition | Why it matters
+Information access | Time and steps from property visit to required evidence | Tests the removal of gatekeeping
+Launch time | Instruction ready to first verified live publication | Exposes preparation and supplier delays
+Appointment completion | Confirmed viewings attended, excluding explained cancellations | Tests useful booking outcomes
+Offer handling | Receipt to acknowledgement and seller presentation | Protects participation and trust
+Sale progression | Preferred offer to missives and settlement, with fallthrough reasons | Measures the full service
+Human effort | Staff minutes by stage per instruction and completed sale | Measures actual automation economics
+Evidence quality | Material corrections, source accuracy and unresolved age | Measures trustworthiness
+Seller control | Unauthorised actions, approval burden and mandate changes | Tests delegation without loss of control
+Unit contribution | Retained net revenue less variable costs by cohort | Tests commercial sustainability
+Customer experience | Complaints, resolution time and buyer and seller feedback | Prevents conversion from masking poor service
+Set business targets after an observed baseline. Review results by geography, property type, supplier and sale stage. Do not use a single successful sale or a chatbot response rate as proof that the model scales.
+Build sequence
+Stage 0 Operating design. Select the pilot area, agency entity, Scottish legal partner, redress route, portal approach, supplier panel and customer terms. Confirm data licences and professional responsibilities. Exit with an approved process and costed service, not just a prototype.
+Stage 1 Trusted property record. Build identity, authority, instruction, documents, extraction review, seller declarations, source linked property pages, correction and export. Exit when a real authorised report can produce a reviewed, publishable property record with complete provenance.
+Stage 2 Preparation and launch. Add supplier quotes, work orders, payments, listing approval, owned publication and the approved Rightmove workflow. Exit when an instruction can reach verified live status with actual suppliers and reconciled charges.
+Stage 3 Buyer activity and agency execution. Add profiles, matching, sourced questions, calendars, viewings, reminders, seller mandates and nonbinding negotiation. Exit when the AI can complete bounded work with privacy and authority tests passing.
+Stage 4 Scottish transaction. Add verified offer receipt, notes, closing dates, decision packs, solicitor milestones and fallthrough handling. Exercise the backup receipt procedure before accepting live closing date cases.
+Stage 5 Controlled full service pilot. Proposed initial cohort: ten concurrent instructions, expanded only after capacity and quality review. Staff all exception routes. Inspect each case from instruction through its actual outcome; do not declare full service validation before observing progression and completion.
+Stage 6 Scale within Scotland. Expand supplier coverage and automation using measured costs and error rates. Then assess the separate England, Wales and Northern Ireland packages. Native apps, advanced voice, broader provider bidding and paid buyer services follow demonstrated demand.
+No calendar commitment is set here because team capacity, portal approval and supplier agreements are not yet established. The stages define usable increments and exit evidence for planning.
+23 Decisions risks and next implementation work
+Decision register
+Decision | Proposed default | Owner and decision point
+Pilot geography | One Scottish city and supplier catchment | Founder before recruitment
+Agency structure | Direct operates the accountable agency service | Founder and legal adviser before instruction
+Portal access | Approved membership and authorised connection | Agency lead before promising distribution
+Pricing | Fixed agency fee with itemised optional work | Commercial lead before selling
+Billing trigger | Choose after testing cash flow and cancellation cases | Commercial and legal leads before checkout
+Supplier contracting | Seller chooses a clearly identified provider | Legal and operations before booking
+Human cover | Named duty owner and backup for active deadlines | Operations before live marketing
+Data vendors | Licensed sources matched to needed decisions | Product before market recommendations
+Technical stack | Modular application with transactional storage | Engineering before production implementation
+AI providers | Permission isolated tools and controlled processing | Engineering and privacy before real data
+Document review | Review every material extraction during pilot | Operations before public property records
+Buyer monetisation | Core access free; optional services later | Founder after observing buyer demand
+Principal risks
+Distribution dependence. Portal economics or membership conditions may change the proposition. Resolve the commercial relationship early and track channel contribution. Build the owned marketplace without assuming it immediately replaces portal demand.
+Human work hidden in the model. Exceptions, supplier chasing and transaction progression may cost more than expected. Measure effort at task level and price the delivered service accordingly.
+Inaccurate property evidence. A plausible extraction or answer can mislead a buyer. Preserve sources, require material review, invalidate stale answers and keep an accountable correction process.
+Conflicted incentives. Representing sellers while helping buyers creates opportunities to misuse private information. Enforce separate authority and data boundaries, transparent roles and independent review of recommendation behaviour.
+Supplier coverage. Thin local supply can make choice or fast delivery illusory. Start with confirmed capacity, honest lead times and named substitutes approved by the seller.
+Deadline or receipt failure. Losing an offer or sending inconsistent closing notices damages the entire service. Prioritise durable receipt, notification reconciliation and trained cover over nonessential launch features.
+Immediate implementation package
+The next design pass should specify the exact screens for seller instruction, property evidence review, supplier comparison, availability, mandate approval, offer comparison and the closing date decision pack. Build these against one shared synthetic Scottish case so the same facts and permissions remain consistent across both customer sides.
+Engineering should turn the numbered requirements into work items grouped by the delivery stages, with the acceptance scenarios linked to the relevant domain. Operations should produce the corresponding runbooks for document review, failed delivery, offer receipt, customer complaint, suspicious activity and outage handling. External launch decisions remain explicit dependencies rather than assumptions embedded in code.
+24 Sources and reference artifacts
+Source use
+Sources were checked on 15 October 2026. The links alongside relevant sections support external process and market claims. Proposed product policies, target service levels and implementation choices are Direct design decisions. They require the approvals identified in this specification before production use.
+Scottish Government Home Reports — report components and qualified survey provision.
+mygov scot Home Reports — buyer access and report information.
+mygov scot making an offer — Scottish formal offer and missives process.
+Thorntons notes of interest and offers — offers without a prior note.
+TPO Scottish estate agency code — member practice requirements, with version caveat in section 13.
+Rightmove private listing policy and agency joining guidance — distribution model.
+GOV UK redress schemes — residential agency redress.
+HMRC supervision and estate agency guidance — AML operating responsibilities.
+CMA unfair commercial practices — current consumer trading guidance.
+Revenue Scotland LBTT — source for maintained Scottish purchase tax rules.
+ICO automated decision guidance consultation — guidance transition relevant to the launch review.
+GOV UK offers and negotiations and Northern Ireland buying guide — later jurisdiction design inputs.
+Rightmove comparison assistant and Jitty for agents — competitive context.
+Existing design references
+The retained prototypes are design references with fictional data. The full agency prototype covers buyer and seller journeys, negotiation and availability. The Home Report prototype explores source review and structured information. The economics prototype is an illustrative model whose prices and costs must not be treated as approved commercial terms.
+Full agency prototype
+Home Report prototype
+Economics prototype

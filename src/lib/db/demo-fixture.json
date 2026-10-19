@@ -1,0 +1,502 @@
+{
+  "case": [
+    {
+      "id": "main",
+      "version": 1,
+      "stage": "Marketing",
+      "price": 38500000,
+      "priceType": "Offers over",
+      "owners": [
+        "seller",
+        "coowner"
+      ],
+      "listing": "update_pending",
+      "publicStatus": "Available · evidence update in review",
+      "mandate": {
+        "version": 1,
+        "enabled": true,
+        "counters": false,
+        "minCounter": 39500000,
+        "spendCap": 120000,
+        "expiresAt": "2026-11-14T12:57:04.179Z"
+      },
+      "closing": null,
+      "transaction": null,
+      "portal": "not_connected",
+      "instruction": {
+        "authority": "Verified for this sample case",
+        "agreement": "Sample agency agreement v1",
+        "scope": "Residential resale in Scotland"
+      },
+      "createdAt": "2026-10-15T12:57:04.175Z"
+    }
+  ],
+  "property": [
+    {
+      "id": "property-1",
+      "address": "18/2 Learmonth Gardens",
+      "area": "Comely Bank, Edinburgh",
+      "postcode": "EH4 1HD",
+      "type": "Second-floor flat",
+      "beds": 3,
+      "baths": 1,
+      "areaSqm": 112,
+      "tenure": "See solicitor’s title review",
+      "description": "A bright, three-bedroom Edinburgh flat with generous rooms, original cornicing and access to a shared rear garden. The bay-fronted living room looks over Learmonth Gardens. Review the Home Report findings and shared repair responsibilities below.",
+      "features": [
+        "Bay-fronted living room",
+        "Shared rear garden",
+        "Separate kitchen",
+        "Original period features"
+      ],
+      "inspectionDate": "2026-10-08",
+      "reportDate": "2026-10-10",
+      "sample": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "survey",
+      "name": "Single Survey",
+      "version": 2,
+      "date": "2026-10-10",
+      "author": "Example Chartered Surveyors",
+      "kind": "Professional finding",
+      "pages": 18,
+      "description": "Synthetic source passages for testing. This is not an actual survey or Home Report."
+    },
+    {
+      "id": "energy",
+      "name": "Energy Report",
+      "version": 1,
+      "date": "2026-10-08",
+      "author": "Example Energy Assessor",
+      "kind": "Professional finding",
+      "pages": 6,
+      "description": "Synthetic energy assessment."
+    },
+    {
+      "id": "questionnaire",
+      "name": "Property Questionnaire",
+      "version": 1,
+      "date": "2026-10-09",
+      "author": "Alex & Jamie Morgan",
+      "kind": "Seller declaration",
+      "pages": 8,
+      "description": "Synthetic seller declarations."
+    }
+  ],
+  "facts": [
+    {
+      "id": "valuation",
+      "label": "Market valuation",
+      "value": "£400,000",
+      "group": "Valuation",
+      "docId": "survey",
+      "page": 16,
+      "excerpt": "The market value of the property in its present condition is £400,000.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "reinstatement",
+      "label": "Reinstatement cost",
+      "value": "£575,000",
+      "group": "Valuation",
+      "docId": "survey",
+      "page": 17,
+      "excerpt": "The estimated reinstatement cost for insurance purposes is £575,000. This is not the market valuation.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "area",
+      "label": "Internal floor area",
+      "value": "112 m²",
+      "group": "Accommodation",
+      "docId": "survey",
+      "page": 5,
+      "excerpt": "The gross internal floor area is approximately 112 square metres, measured using the surveyor’s stated method.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "epc",
+      "label": "Current energy rating",
+      "value": "D · 64",
+      "group": "Energy",
+      "docId": "energy",
+      "page": 1,
+      "excerpt": "The dwelling has a current energy efficiency rating of D (64).",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 1,
+      "sourceDate": "2026-10-08",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "epc-potential",
+      "label": "Potential energy rating",
+      "value": "C · 78",
+      "group": "Energy",
+      "docId": "energy",
+      "page": 1,
+      "excerpt": "The potential energy efficiency rating is C (78), subject to the recommended improvements.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 1,
+      "sourceDate": "2026-10-08",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "roof",
+      "label": "Roof and rainwater goods",
+      "value": "Category 2 · repairs advised",
+      "group": "Condition",
+      "docId": "survey",
+      "page": 8,
+      "excerpt": "Localised slipped slates and weathered flashings were noted. Repairs are advised. The roof was inspected from ground level only. No repair cost has been estimated.",
+      "review": "pending",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": null
+    },
+    {
+      "id": "cellar",
+      "label": "Underfloor space",
+      "value": "Not inspected",
+      "group": "Condition",
+      "docId": "survey",
+      "page": 9,
+      "excerpt": "The underfloor space was not inspected because no safe access was available. Its condition cannot be confirmed.",
+      "review": "approved",
+      "status": "not_inspected",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "garden",
+      "label": "Garden access",
+      "value": "Shared rear garden",
+      "group": "Outside space",
+      "docId": "questionnaire",
+      "page": 4,
+      "excerpt": "The rear garden is shared with the other flats. The title and allocation of maintenance responsibilities should be confirmed by the solicitor.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 1,
+      "sourceDate": "2026-10-09",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    },
+    {
+      "id": "repairs",
+      "label": "Shared repair liability",
+      "value": "Solicitor confirmation needed",
+      "group": "Ownership",
+      "docId": "questionnaire",
+      "page": 5,
+      "excerpt": "The sellers report shared responsibility for common repairs. The precise allocation has not been confirmed against title documents.",
+      "review": "pending",
+      "status": "not_stated",
+      "version": 1,
+      "sourceVersion": 1,
+      "sourceDate": "2026-10-09",
+      "visibility": "public",
+      "reviewedBy": null
+    },
+    {
+      "id": "heating",
+      "label": "Heating",
+      "value": "Gas central heating",
+      "group": "Services",
+      "docId": "survey",
+      "page": 11,
+      "excerpt": "Gas-fired central heating is installed. The system was not tested as part of this inspection.",
+      "review": "approved",
+      "status": "present",
+      "version": 1,
+      "sourceVersion": 2,
+      "sourceDate": "2026-10-10",
+      "visibility": "public",
+      "reviewedBy": "Demo reviewer"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "buyer",
+      "name": "Sam Taylor",
+      "maxBudget": 43000000,
+      "privateNotes": "Love the area. Keep the maximum budget private.",
+      "chain": "No chain",
+      "funding": "Mortgage",
+      "readiness": "Agreement in principle supplied",
+      "readinessDate": "2026-10-12",
+      "shared": false,
+      "saved": true,
+      "version": 1
+    },
+    {
+      "id": "buyer2",
+      "name": "Robin Fraser",
+      "maxBudget": 45000000,
+      "privateNotes": "Private buyer strategy",
+      "chain": "Property under offer",
+      "funding": "Cash and mortgage",
+      "readiness": "Funding declared",
+      "readinessDate": "2026-10-11",
+      "shared": false,
+      "saved": false,
+      "version": 1
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-0-0",
+      "start": "2026-10-16T10:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-0-1",
+      "start": "2026-10-16T11:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-0-2",
+      "start": "2026-10-16T14:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-1-0",
+      "start": "2026-10-17T10:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-1-1",
+      "start": "2026-10-17T11:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-1-2",
+      "start": "2026-10-17T14:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-2-0",
+      "start": "2026-10-18T10:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-2-1",
+      "start": "2026-10-18T11:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-2-2",
+      "start": "2026-10-18T14:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-3-0",
+      "start": "2026-10-20T10:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-3-1",
+      "start": "2026-10-20T11:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    },
+    {
+      "id": "slot-3-2",
+      "start": "2026-10-20T14:00:00.000Z",
+      "duration": 30,
+      "buffer": 15,
+      "host": "Seller hosted",
+      "active": true
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-1",
+      "buyerId": "household-evans",
+      "buyerName": "Chris & Lee Evans",
+      "amount": 40200000,
+      "kind": "formal",
+      "status": "presented",
+      "entryDate": "2026-12-04",
+      "chain": "No chain",
+      "readiness": "Funds reviewed · 12 Oct",
+      "conditions": "Subject to satisfactory title and standard solicitor conditions",
+      "solicitor": "Example Legal LLP",
+      "receivedAt": "2026-10-14T13:42:00Z",
+      "version": 1,
+      "late": false,
+      "source": "Synthetic solicitor submission"
+    },
+    {
+      "id": "offer-2",
+      "buyerId": "buyer2",
+      "buyerName": "Robin Fraser",
+      "amount": 39500000,
+      "kind": "informal",
+      "status": "under_consideration",
+      "entryDate": "2026-12-11",
+      "chain": "Property under offer",
+      "readiness": "Buyer-authorised summary: funding declared",
+      "conditions": "Subject to sale of current property",
+      "solicitor": null,
+      "receivedAt": "2026-10-14T15:18:00Z",
+      "version": 1,
+      "late": false,
+      "source": "Synthetic buyer proposal"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote-1",
+      "provider": "Northlight Studio",
+      "initials": "NS",
+      "service": "Photography & floorplan",
+      "amount": 28500,
+      "referral": 0,
+      "scope": "20 edited photographs, measured floorplan and full usage licence",
+      "delivery": "2 working days after the appointment",
+      "availability": "Appointment to be confirmed",
+      "credentials": "Professional indemnity evidence checked in sample",
+      "cancellation": "Free cancellation with 48 hours’ notice",
+      "recommended": true
+    },
+    {
+      "id": "quote-2",
+      "provider": "Edinburgh Property Media",
+      "initials": "EP",
+      "service": "Photography & floorplan",
+      "amount": 34500,
+      "referral": 1500,
+      "scope": "25 edited photographs, measured floorplan and full usage licence",
+      "delivery": "Next working day after the appointment",
+      "availability": "Appointment to be confirmed",
+      "credentials": "Professional indemnity evidence checked in sample",
+      "cancellation": "£60 within 48 hours of appointment",
+      "recommended": false
+    },
+    {
+      "id": "quote-3",
+      "provider": "Frame & Field",
+      "initials": "FF",
+      "service": "Photography & floorplan",
+      "amount": 26000,
+      "referral": 0,
+      "scope": "15 edited photographs, measured floorplan and full usage licence",
+      "delivery": "3 working days after the appointment",
+      "availability": "Appointment to be confirmed",
+      "credentials": "Professional indemnity evidence checked in sample",
+      "cancellation": "Free cancellation with 72 hours’ notice",
+      "recommended": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "order-survey",
+      "provider": "Example Chartered Surveyors",
+      "service": "Home Report",
+      "amount": 59500,
+      "status": "paid",
+      "paid": 59500,
+      "quoteId": null,
+      "createdAt": "2026-10-07T10:00:00Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-review",
+      "title": "Review updated roof findings",
+      "owner": "Property evidence team",
+      "severity": "Review",
+      "status": "open",
+      "detail": "Check the extracted finding against Single Survey v2, page 8.",
+      "due": "2026-10-16T15:00:00.000Z",
+      "audience": "seller"
+    },
+    {
+      "id": "task-portal",
+      "title": "Confirm portal distribution agreement",
+      "owner": "Agency lead",
+      "severity": "Launch gate",
+      "status": "open",
+      "detail": "Rightmove is not connected. Membership and an approved technical connection are required.",
+      "due": null,
+      "audience": "operations"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "viewing-1",
+      "buyerId": "buyer2",
+      "buyerName": "Robin Fraser",
+      "slotId": "slot-0-0",
+      "status": "confirmed",
+      "createdAt": "2026-10-15T12:57:04.175Z",
+      "version": 1
+    }
+  ]
+}
