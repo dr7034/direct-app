@@ -1,0 +1,5 @@
+npm test
+npm run typecheck
+npm run build
+node scripts/bump-patch-version.mjs
+git add package.json package-lock.json

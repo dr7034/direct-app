@@ -44,6 +44,8 @@ npm run typecheck
 npm run build
 ```
 
+Husky runs those three commands before each commit. If they pass, the same commit bumps the patch version in `package.json` and `package-lock.json`. `npm ci` installs the hook through the `prepare` script.
+
 The 53 tests use fresh in-memory PostgreSQL instances. Database tests also cover cross-case integrity, relational migration preservation and rollback, migration-history validation and append-only audit history. They cover account registration, multiple profiles, ownership and identity boundaries, stale profile edits, privacy, role enforcement, co-owner approval, stale decisions, revocation, slot conflicts, atomic rescheduling, idempotency, supplier limits, provider onboarding, assignment privacy, appointment conflicts, scope approvals, delivery revisions, invoice boundaries, PDF extraction/rendering, review/publication, sourced answer delivery, feedback, deadlines and buyer transaction visibility. Browser checks cover desktop/mobile layouts and real form submissions.
 
 Uploaded originals and private page previews live in `.data/reports`; extracted pages and review decisions live in PostgreSQL. Both survive restarts. The original is immutable, and downloads stay restricted until publication. Uploaded files are never sent to an external model. Scanned text needs an OCR copy; image-only covers or diagrams can be checked visually with a recorded reason. The included `output/pdf/example-home-report.pdf` is synthetic test data.
